@@ -1,0 +1,417 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lost Grip Workflow</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="How I recreated this basketball video with AI, step by step, with every prompt. Part 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: step-by-step tutorial. Header + storyboard strip + kit list, then numbered steps down a left rail, each step a panel with instructions and copyable prompts. Committed dark CONQ look (black / purple / gold), same system as the end-card concept board. */
+:root {
+  color-scheme: dark;
+  --ink: #0c0a11;
+  --panel: #15121c;
+  --panel-2: #1d1927;
+  --line: #2d2739;
+  --fg: #efebf5;
+  --muted: #a69eb7;
+  --purple: #7d43f2;
+  --purple-deep: #4a1fa6;
+  --gold: #d3ab57;
+  --red: #c8102e;
+  --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --f-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--fg); font: 400 16px/1.6 var(--f-body); }
+.wrap { max-width: 1060px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 80px; }
+a { color: var(--gold); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: .01em; }
+p { margin: 0; }
+.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+
+/* header */
+header.top { display: grid; gap: 18px; padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+header.top h1 { font-size: clamp(48px, 8vw, 96px); font-weight: 900; line-height: .88; text-transform: uppercase; }
+header.top h1 span { color: var(--purple); }
+.lede { max-width: 64ch; color: var(--muted); font-size: 17px; }
+.lede strong { color: var(--fg); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 12px/1 var(--f-mono); padding: 7px 10px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); color: var(--fg); }
+.chip.tool { border-color: var(--purple); color: #d9c9ff; }
+
+/* storyboard */
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-block: 30px; border-bottom: 1px solid var(--line); }
+.frame { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.frame .img { aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line); position: relative; }
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame .tc { position: absolute; top: 8px; left: 8px; font: 500 11px/1 var(--f-mono); background: rgba(12,10,17,.82); color: var(--gold); padding: 5px 7px; border-radius: 4px; }
+.frame b { font: 800 17px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; }
+.frame span.d { font-size: 14px; color: var(--muted); line-height: 1.4; }
+@media (max-width: 720px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* kit */
+.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; padding-block: 30px; border-bottom: 1px solid var(--line); }
+.kit-box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.kit-box h2 { font-size: 22px; font-weight: 800; text-transform: uppercase; }
+.kit-box ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+.kit-box li::marker { color: var(--gold); }
+
+/* steps */
+.steps { display: grid; gap: 0; padding-top: 18px; }
+.step { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 22px; padding-block: 34px; border-bottom: 1px solid var(--line); }
+.num { font: 900 64px/.85 var(--f-display); color: var(--purple); position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start; }
+.step-body { display: grid; gap: 16px; min-width: 0; }
+.step-head { display: grid; gap: 6px; }
+.step-head h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 900; text-transform: uppercase; line-height: .95; }
+.step-head .sub { color: var(--muted); max-width: 66ch; }
+.opt { font: 500 11px/1 var(--f-mono); color: #1a1205; background: var(--gold); padding: 5px 8px; border-radius: 99px; vertical-align: middle; margin-left: 8px; letter-spacing: .06em; }
+ol.how { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 70ch; }
+ol.how li::marker { font: 500 14px var(--f-mono); color: var(--gold); }
+ol.how b { font-weight: 600; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; max-width: 76ch; font-size: 15px; }
+.note b.t { font: 800 16px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; color: var(--gold); }
+.note blockquote { margin: 0; padding: 10px 12px; background: var(--ink); border-radius: 6px; font: 400 13px/1.55 var(--f-mono); color: #d9d3e6; }
+@media (max-width: 720px) { .step { grid-template-columns: 1fr; gap: 10px; } .num { position: static; font-size: 48px; } }
+
+/* settings table */
+.settings { border-collapse: collapse; font-size: 15px; width: 100%; max-width: 560px; }
+.settings th { text-align: left; font: 500 12px/1.4 var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); width: 150px; vertical-align: top; }
+.settings td { padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+/* reference tray */
+.tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.ref { display: grid; gap: 6px; min-width: 0; }
+.ref .thumb { aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: var(--panel-2); box-shadow: 0 0 0 1px var(--line); display: grid; place-items: center; }
+.ref .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ref .thumb svg { width: 46%; height: auto; }
+.ref code { font: 500 12px var(--f-mono); color: var(--gold); }
+.ref span { font-size: 13px; color: var(--muted); line-height: 1.3; }
+
+/* script */
+.script { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; max-width: 76ch; }
+.script p.line { font: 500 20px/1.45 var(--f-body); }
+.script p.line i { font: 500 14px var(--f-mono); color: var(--gold); font-style: normal; }
+.beats { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.beats li { display: grid; grid-template-columns: 128px 1fr; gap: 12px; font-size: 15px; }
+.beats li span { font: 500 13px/1.6 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* prompts */
+details.prompt { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); max-width: 860px; }
+details.prompt summary { cursor: pointer; padding: 12px 16px; font: 500 13px var(--f-mono); color: var(--fg); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+details.prompt summary::-webkit-details-marker { display: none; }
+details.prompt summary::after { content: "+"; color: var(--gold); }
+details.prompt[open] summary::after { content: "–"; }
+.prompt-body { padding: 0 16px 16px; display: grid; gap: 10px; }
+.inputs { font: 400 12.5px/1.6 var(--f-mono); color: var(--gold); }
+.prompt-body pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 400 13px/1.6 var(--f-mono); color: #d9d3e6; background: var(--ink); border-radius: 8px; padding: 12px; max-height: 380px; overflow: auto; }
+.copy { justify-self: start; font: 500 12px var(--f-mono); background: var(--purple); color: #fff; border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+.copy:focus-visible, details summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@media (max-width: 720px) { .copy { min-height: 44px; padding: 10px 18px; font-size: 14px; } details.prompt summary { min-height: 44px; align-items: center; } .prompt-body pre { font-size: 14px; } }
+
+/* placeholder */
+.todo { border: 1.5px dashed var(--gold); border-radius: 10px; padding: 16px 18px; display: grid; gap: 6px; max-width: 76ch; background: color-mix(in srgb, var(--gold) 6%, transparent); }
+.todo b { font: 500 12px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.todo p { color: var(--muted); font-size: 15px; }
+
+footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+footer .brand { font: 900 26px/1 var(--f-display);  letter-spacing: .04em; }
+footer .brand span { color: var(--purple); }
+footer p { color: var(--muted); font-size: 14px; }
+/* phones: bigger text, full-width buttons, long prompts folded so the page never gets stuck inside a box */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.more{display:none}
+@media(max-width:720px){
+pre.cut{max-height:9.6em!important;overflow:hidden!important;scroll-margin-top:90px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+pre.cut.open{max-height:none!important;-webkit-mask-image:none;mask-image:none}
+.more{display:block;width:100%;min-height:48px;font:500 15px/1.2 var(--f-body,var(--body));color:var(--gold);background:none;border:0;padding:10px;cursor:pointer}
+body{font-size:17px}
+.wrap{padding-inline:16px}
+.eyebrow{font-size:14px;line-height:1.4;letter-spacing:.06em}
+.lede,.sub,.step-head .sub{font-size:17px}
+.chip{font-size:14px;padding:8px 11px}
+.frame .tc,.tc{font-size:14px}
+.frame b{font-size:20px}
+.frame span.d,.frame .d,.clip p,.cap,.ref span,footer p{font-size:15px}
+.kit-box ul,.note,.settings,.beats li,.script p.line i,.todo p{font-size:16px}
+.settings th{font-size:14px;letter-spacing:.02em;width:112px;padding-right:12px}
+.beats li,.note .beats li{grid-template-columns:minmax(0,1fr);gap:0}
+.beats li span{font-size:14px;color:var(--gold)}
+.beats{gap:10px}
+.note p a,ol.how a{display:inline-block;padding-block:11px;margin-block:-6px}
+ol.how{gap:12px}
+.ref code,.todo b{font-size:14px}
+.opt{font-size:14px}
+summary,details.prompt summary{font-size:15px;min-height:52px}
+.inputs,.pb p{font-size:15px}
+.prompt-body pre,pre{font-size:15px;line-height:1.55}
+.note blockquote{font-size:15px}
+.prompt-body .copy,.pb .copy{order:-1;justify-self:stretch;min-height:52px;font-size:16px;font-family:var(--f-body);font-weight:600}
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">CONQ AiGENCY · workflow tutorial · part 2 of 2</div>
+    <h1>Lost his <span>grip</span></h1>
+    <p class="lede">Part 1 ended on her stare, just after he lost his grip. Part 2 starts on that exact frame. She walks toward her phone in the same gym, holds up a can, takes a sip and says <strong>"Just saying."</strong> Every prompt on this page has a Copy button.</p>
+    <p class="lede">Haven't made the fall yet? <a href="/ball/" style="display:inline-block;padding-block:10px;font-weight:600">Start with part 1</a></p>
+    <div class="chips">
+      <span class="chip">9:16 vertical</span>
+      <span class="chip">Main scene 12 s</span>
+      <span class="chip tool">Seedance 2.5 on Higgsfield</span>
+      <span class="chip tool">Nano Banana Pro or GPT Image 2</span>
+      <span class="chip tool">ElevenLabs (optional)</span>
+      <span class="chip tool">CapCut</span>
+    </div>
+  </header>
+
+  <section class="board" aria-label="Storyboard">
+    <div class="frame"><div class="img"><img src="assets/hang.jpg" alt="Player in a black number 7 jersey hanging from the backboard bracket"><span class="tc">Part 1</span></div><b>He goes for it</b><span class="d">#7 jumps and hangs from the backboard bracket.</span></div>
+    <div class="frame"><div class="img"><img src="assets/slip.jpg" alt="The player's hand slipping off the bracket"><span class="tc">Part 1</span></div><b>He loses his grip</b><span class="d">One hand slips off the bar.</span></div>
+    <div class="frame"><div class="img"><img src="assets/fall.jpg" alt="The player falling from the bracket"><span class="tc">Part 1</span></div><b>He drops</b><span class="d">He falls toward the floor.</span></div>
+    <div class="frame"><div class="img"><img src="assets/girl.jpg" alt="The girl filming a selfie in the same gym"><span class="tc">Part 2 · 12 s</span></div><b>She has the answer</b><span class="d">Selfie walk, can up, sip, "Just saying."</span></div>
+  </section>
+
+  <section class="kit" aria-label="What you need">
+    <div class="kit-box">
+      <h2>Tools</h2>
+      <ul>
+        <li>Higgsfield account with Seedance 2.5</li>
+        <li>An image model: Nano Banana Pro, GPT Image 2 or any other</li>
+        <li>ElevenLabs, only if you want a custom voice</li>
+        <li>CapCut for the edit</li>
+      </ul>
+    </div>
+    <div class="kit-box">
+      <h2>You'll create</h2>
+      <ul>
+        <li>1 script</li>
+        <li>3 product shots of the can (or just the hero shot)</li>
+        <li>1 new video scene, then the final edit</li>
+        <li>From part 1: the fall clip, its last frame (her selfie) and the empty gym image</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="steps">
+
+    <!-- 01 SCRIPT -->
+    <section class="step" aria-labelledby="s1">
+      <div class="num" aria-hidden="true">01</div>
+      <div class="step-body">
+        <div class="step-head"><h2 id="s1">The script</h2><p class="sub">This is the exact line I used. Change it however you like, but keep it under about 30 words so it fits 12 seconds with the sip.</p></div>
+        <div class="script">
+          <p class="line">"Well, that must've hurt. <i>[short pause]</i> But this idiot wouldn't have lost his grip if he'd had what's in this can… creatine, electrolytes, a bit of caffeine. <i>[sip]</i> Just saying."</p>
+          <ul class="beats">
+            <li><span>0:00 – 0:02</span>"Well, that must've hurt."</li>
+            <li><span>0:02 – 0:05</span>"But this idiot wouldn't have lost his grip if he'd had what's in…"</li>
+            <li><span>0:05 – 0:06</span>"…this can" (the can comes into frame)</li>
+            <li><span>0:06 – 0:09</span>"creatine, electrolytes, a bit of caffeine."</li>
+            <li><span>0:09 – 0:11</span>Silent sip</li>
+            <li><span>0:11 – 0:12</span>"Just saying." with a shrug</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PRODUCT SHOTS -->
+    <section class="step" aria-labelledby="s2">
+      <div class="num" aria-hidden="true">02</div>
+      <div class="step-body">
+        <div class="step-head"><h2 id="s2">Product shots</h2><p class="sub">Three prompts for a plain red can with no brand.</p></div>
+        <ol class="how">
+          <li><b>These prompts create a regular red can with no brand:</b> no logo, no text, no label artwork. To change it (another colour, your own brand, a printed label), paste these prompts into any LLM (ChatGPT, Claude…) and ask for what you want.</li>
+          <li><b>I used three separate shots to get better accuracy on the product.</b> If you prefer, you can use only the main hero shot (Shot 1). In that case, remove @image4 and @image5 from the Seedance 2.5 prompt in step 06.</li>
+          <li><b>Model:</b> generate the shots with Nano Banana Pro, GPT Image 2 or any other image model you like.</li>
+          <li><b>Settings:</b> 1:1 aspect ratio, 2K image quality.</li>
+        </ol>
+        <details class="prompt"><summary>Shot 1 · Front hero (main shot) · text only</summary><div class="prompt-body"><p class="inputs">No reference image. The result becomes @image3 in step 06, and @image1 in Shots 2 and 3.</p><pre>Ultra-realistic commercial product photography of a single standard 330 ml (11.2 US fl oz) aluminium drinks can with standard proportions, about 66 mm wide and 115 mm tall, neither slim nor tall-boy, standing upright on a seamless pure white cyclorama, square 1:1 frame. Shot on a full-frame mirrorless camera with a 100mm macro lens at f/9, ISO 100, camera positioned at exactly half the height of the can so the lens axis is perfectly level with the middle of the body and the top and bottom rims show zero perspective curve, dead-on frontal elevation, the can filling about two thirds of the frame height. Lighting is a large overhead 120cm softbox at 5500K angled forty-five degrees from behind, one silver strip light camera-left creating a long vertical specular highlight down the left shoulder, and a white bounce card camera-right lifting the shadow side, producing a soft realistic contact shadow directly beneath and slightly behind the base. The can is sealed, its brushed aluminium lid seen edge-on as a thin bright rim. The body is a plain, solid classic red, approximately hex #C8102E, in a satin finish, one single colour from the shoulder to the base with no label, no text, no logo, no illustration, no stripes and no printed elements of any kind anywhere on the can. Raw brushed aluminium lid rim and base with cool grey specular reflections, faint micro-scratches on the shoulder, one barely visible fingerprint low on the red body, subtle roll-forming ripples where the wall meets the neck, a faint vertical side seam on the far side, and the red coating showing a fine, even sheen with tiny surface irregularities rather than a flat digital fill. Dry, no condensation. Natural photographic colour grading with true whites, realistic contrast, soft highlight roll-off with no clipping, subtle sensor grain in the shadow beneath the base. The can is treated as photographed, not generated, with no added wording, slogans or logos. Negative: no CGI, no 3D render, no game engine, no plastic look, no cartoon rendering of the can, no watermark, no text, no logo, no label artwork, no brand, no reflective floor, no gradient background, no props of any kind, no water droplets, no coloured background or surface.</pre><button class="copy" type="button">Copy prompt</button></div></details>
+        <details class="prompt"><summary>Shot 2 · Opened three-quarter view</summary><div class="prompt-body"><p class="inputs">Upload the Shot 1 result as @image1. The result becomes @image4 in step 06.</p><pre>@image1 is the reference for the product. Use this exact plain red can and only the can. @image1 governs the can's red colour, finish, proportions and standard 330 ml format only. Take nothing else from @image1: no white cyclorama edge, no lighting, no camera angle, no framing and no shadows; @image1 shows the can sealed, so its lid is not a reference for this shot. The can is isolated completely from its surroundings in @image1 and placed alone into the new scene described below. Ultra-realistic commercial product photography of the same single 330 ml plain red aluminium can, opened, standing upright on a seamless pure white cyclorama, square 1:1 frame. Shot on a full-frame mirrorless camera with a 100mm macro lens at f/11, ISO 100, the camera rotated about thirty-five degrees off-axis to the can's left and raised just enough to look down about fifteen degrees onto the lid so the opening reads clearly, the top rim forming a gentle ellipse. Lighting is a large overhead 120cm softbox at 5500K angled forty-five degrees from behind, a silver strip light raking the turning right-hand edge to give a long specular highlight down that curve, and a white bounce card on the opposite side lifting the shadow side, producing a soft realistic contact shadow beneath and slightly behind the base. The can is opened: the ring-pull tab is lifted to stand upright from its rivet at about ninety degrees, and the scored teardrop panel is pushed in and hinged down into the can, leaving a dark opening on the back of the lid, seen across the far side of the lid with the upright tab in front of it. Brushed aluminium lid with fine concentric machining grain, a countersunk central well and a raised double-seam rim with crimp detail. The body is the same plain, solid classic red, approximately hex #C8102E, matched to @image1, in a satin finish, one single colour all the way around with no label, no text, no logo and no printed elements of any kind, the colour shading naturally darker as the body curves away from the light. Raw brushed aluminium lid, base rim and side seam with cool grey specular reflections, faint micro-scratches on the shoulder, one barely visible fingerprint low on the body, subtle roll-forming ripples where the wall meets the neck, the red coating showing a fine, even sheen rather than a flat digital fill. Dry, no condensation. Natural photographic colour grading with true whites, realistic contrast, soft highlight roll-off with no clipping, subtle sensor grain in the shadow beneath the base. The can is treated as photographed, not generated, with no added wording, slogans or logos. Negative: no CGI, no 3D render, no game engine, no plastic look, no cartoon rendering of the can, no watermark, no text, no logo, no label artwork, no brand, no reflective floor, no gradient background, no props of any kind, nothing from @image1 except the can itself, no sealed lid, no tab lying flat, no liquid spilling, no droplets.</pre><button class="copy" type="button">Copy prompt</button></div></details>
+        <details class="prompt"><summary>Shot 3 · Opened top view</summary><div class="prompt-body"><p class="inputs">Upload the Shot 1 result as @image1. The result becomes @image5 in step 06.</p><pre>@image1 is the reference for one purpose only: the exact colour and finish of the can body, a plain, solid classic red, approximately hex #C8102E, matched to @image1, and its standard 330 ml diameter. Take nothing else from @image1: no lighting, no camera angle, no framing and no shadows; @image1 shows the can sealed, so its lid is not a reference for this shot. Ultra-realistic commercial product photography of the top of a single opened 330 ml aluminium can standing upright on a seamless pure white surface, square 1:1 frame, shot directly overhead at ninety degrees, perfectly centred and perpendicular so the lid reads as a true circle, on a full-frame mirrorless camera on a tripod overhead rig with a 100mm macro lens at f/13 for full lid sharpness, ISO 100, the lid filling about two thirds of the frame. Lighting is a 150cm overhead softbox at 5500K feathered slightly camera-left so the stamped lid geometry catches directional specular detail, a white bounce opposite at the same Kelvin, and a soft, tight ring of contact shadow around the base. Brushed aluminium lid with fine concentric machining grain, a countersunk central well, a raised double-seam rim with crimp detail and a faint embossed date code. The can is opened: the ring-pull tab is lifted to stand upright from its central rivet at about ninety degrees, so from directly above it reads as a short, foreshortened, bright sliver of metal with its finger hole seen edge-on, and the scored teardrop panel is pushed in and hinged down into the can, leaving the opening toward the top edge of the lid. Inside the opening the drink's surface sits just below the metal, reading dark, with a real meniscus where it meets the cut edge, one small highlight on the liquid and a few fine bubbles clinging to the metal. Around the lid only a narrow foreshortened band of red body is visible beyond the rim, flat and unbroken, carrying no type, logo, icon or illustration. Faint micro-scratches across the lid, cool grey specular reflections, one tiny fingerprint smudge near the rim. Dry outside, no condensation. Natural photographic colour grading with true whites, realistic contrast, soft highlight roll-off with no clipping, subtle sensor grain in the shadow ring around the base. The lid and body band are treated as photographed, not generated, with no text, no invented wording and no logos anywhere in frame. Negative: no CGI, no 3D render, no game engine, no plastic look, no cartoon rendering of the can, no watermark, no reflective floor, no gradient background, no props of any kind, nothing from @image1 except the body colour, no text, letters, words or fragmentary type curving round the body band, no branding on the lid, no perspective tilt, no chrome look, no tab folded flat, no sealed lid, no foam, no liquid overflowing.</pre><button class="copy" type="button">Copy prompt</button></div></details>
+      </div>
+    </section>
+
+    <!-- 03 CHARACTER -->
+    <section class="step" aria-labelledby="s3">
+      <div class="num" aria-hidden="true">03</div>
+      <div class="step-body">
+        <div class="step-head"><h2 id="s3">The character</h2><p class="sub">You already have her. The last frame of part 1 is the first frame of scene 2 (@image1 in step 06), so her face, outfit and room match.</p></div>
+        <div class="tray" style="max-width:260px"><div class="ref"><div class="thumb"><img src="assets/selfie.jpg" alt="Selfie of the girl in the gym"></div><code>@image1</code><span>Last frame of part 1</span></div></div>
+        <ol class="how">
+          <li><b>Open your finished part 1 clip</b> and go to the very last frame.</li>
+          <li><b>Save it at full size,</b> with no player buttons on it.</li>
+          <li><b>Check it:</b> her eyes are open, her face is sharp and no can is in the picture.</li>
+        </ol>
+        <div class="note"><b class="t">Only making part 2?</b><p>Use any vertical 9:16 selfie of your character in your gym. Then change the description of her in the step 06 prompt to match.</p></div>
+      </div>
+    </section>
+
+    <!-- 04 LOCATION -->
+    <section class="step" aria-labelledby="s4">
+      <div class="num" aria-hidden="true">04</div>
+      <div class="step-body">
+        <div class="step-head"><h2 id="s4">The location</h2><p class="sub">Use the same empty gym image as in part 1, step 03. It keeps the room identical across both scenes (@image2 in step 06).</p></div>
+        <div class="tray" style="max-width:260px"><div class="ref"><div class="thumb"><img src="assets/gym.jpg" alt="Empty indoor basketball gym"></div><code>@image2</code><span>Empty gym</span></div></div>
+        <ol class="how">
+          <li><b>Take the file from part 1.</b> Don't generate a new one, or the walls and lines will change between the scenes.</li>
+          <li><b>Skipped it in part 1?</b> Make it now with the gym prompt in <a href="/ball/">part 1, step 03</a>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05 SCENE 1 -->
+    <section class="step" aria-labelledby="s5">
+      <div class="num" aria-hidden="true">05</div>
+      <div class="step-body">
+        <div class="step-head"><h2 id="s5">Scene 1 · the fall</h2><p class="sub">This is your finished clip from part 1. He runs, hangs from the bracket, loses his grip and drops, and she leans into the frame. Keep it ready for the edit in step 08.</p></div>
+        <div class="note"><b class="t">How it was made</b><p>One 5 second Genjutsu generation, 9:16. The prompt, character sheets and settings are in <a href="/ball/">part 1</a>.</p></div>
+      </div>
+    </section>
+
+    <!-- 06 SCENE 2 -->
+    <section class="step" aria-labelledby="s6">
+      <div class="num" aria-hidden="true">06</div>
+      <div class="step-body">
+        <div class="step-head"><h2 id="s6">Scene 2 · the can</h2><p class="sub">Direction and dialogue are written into the prompt, so you don't need a motion or audio reference.</p></div>
+        <div class="tray">
+          <div class="ref"><div class="thumb"><img src="assets/selfie.jpg" alt=""></div><code>@image1</code><span>Her selfie (step 03)</span></div>
+          <div class="ref"><div class="thumb"><img src="assets/gym.jpg" alt=""></div><code>@image2</code><span>Empty gym (step 04)</span></div>
+          <div class="ref"><div class="thumb"><svg viewBox="0 0 40 70" aria-hidden="true"><rect x="5" y="6" width="30" height="58" rx="4" fill="#c8102e"/><rect x="7" y="2" width="26" height="6" rx="2" fill="#b9bcc4"/><rect x="7" y="62" width="26" height="5" rx="2" fill="#9ea2ab"/><rect x="9" y="10" width="3" height="48" rx="1.5" fill="#fff" opacity=".35"/></svg></div><code>@image3</code><span>Front hero (Shot 1)</span></div>
+          <div class="ref"><div class="thumb"><svg viewBox="0 0 40 70" aria-hidden="true"><rect x="5" y="10" width="30" height="54" rx="4" fill="#c8102e"/><ellipse cx="20" cy="10" rx="15" ry="4" fill="#b9bcc4"/><rect x="18" y="1" width="4" height="9" rx="2" fill="#d6d8de"/><ellipse cx="25" cy="9.5" rx="4" ry="1.6" fill="#1a1a1c"/></svg></div><code>@image4</code><span>Opened 3/4 (Shot 2)</span></div>
+          <div class="ref"><div class="thumb"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#c8102e"/><circle cx="30" cy="30" r="23" fill="#b9bcc4"/><circle cx="30" cy="30" r="18" fill="none" stroke="#9ea2ab" stroke-width="1"/><path d="M24 14 Q30 10 36 14 L34 24 Q30 27 26 24 Z" fill="#1a1a1c"/><rect x="28" y="24" width="4" height="10" rx="2" fill="#e3e5ea"/></svg></div><code>@image5</code><span>Opened top (Shot 3)</span></div>
+        </div>
+        <table class="settings">
+          <tr><th>Model</th><td>Seedance 2.5 on Higgsfield</td></tr>
+          <tr><th>Mode</th><td>References</td></tr>
+          <tr><th>Ratio</th><td>9:16</td></tr>
+          <tr><th>Duration</th><td>12 s</td></tr>
+          <tr><th>Quality</th><td>720p, or 1080p if you prefer</td></tr>
+          <tr><th>Audio</th><td>Generation on</td></tr>
+        </table>
+        <details class="prompt" open><summary>Seedance 2.5 prompt · 12 s</summary><div class="prompt-body"><p class="inputs">References @image1 to @image5 as shown above.</p><pre>Vertical 9:16 handheld selfie video, 12 seconds, front-facing iPhone camera held at arm's length in her right hand, the phone arm on screen-left. @image1 is the first frame exactly as it is and the only source for the woman: her face, her highlighted brown hair worn half slicked back in loose waves, her brown ribbed sleeveless mock-neck top and her cream beaded hoop earrings; her left hand is empty and out of frame at the start. @image2 is used only for the room she walks through: white block walls, navy padded wall mats, maple floor with blue court lines, the wall-mounted backboard and hoop, the double doors and the high windows; take no people or objects from it. @image3 is the only source for the can and is copied exactly: a plain, solid classic red standard 330ml aluminium can in a satin finish, with no label, no text and no logo anywhere on it; ignore its lid and its background. @image4 is used for how the can's shape and highlights turn and for the opened lid, with the ring-pull tab standing upright and the drinking opening pushed in; ignore its background. @image5 is used only for the opened lid seen from above, brushed silver with the drinking opening pushed in and the fizzy drink visible inside; ignore its background. The can is opened for the whole video, never sealed. She walks slowly toward the lens for the whole video at a relaxed pace, and the phone backs away at her speed, keeping her centred from the chest up with a natural handheld sway. As she walks, the camera turns gradually so the gym slides from screen-left to screen-right behind her: the backboard from @image2 starts in the upper-left corner of frame and ends in the upper-right corner by 0:12, and more of the white block wall and navy padding comes into view on screen-left; the movement is continuous and never reverses. She is 20 years old, with faint freckles across her nose, a slight shine on her forehead and nose bridge, visible pores on her cheeks and soft shadows under her eyes, unretouched. Light comes from the high windows on camera left at about 5600K and the overhead LED panels directly above at about 5000K, nothing added; the satin red can catches only a soft, narrow highlight down its left edge and a faint sheen on the silver rim. Her voice is a young woman's, light with a slight rasp, close to the phone mic, dry and casual with a light American accent, never British, never a presenter voice; she speaks at a natural, unhurried pace with clear lip-sync on every word, and she says only the lines written here. From 0:00 to 0:02 she is already walking, glances off toward screen-right with a small wince as if replaying a fall she just watched, and says "Well, that must've hurt." From 0:02 to 0:05 she turns her eyes back to the lens, half amused, still walking, and says "But this idiot wouldn't have lost his grip if he'd had what's in…" with no can in frame. From 0:05 to 0:06, on "this can", her left hand rises from below the frame on screen-right and brings the opened can up beside her face. From 0:06 to 0:09 she keeps walking and holds the can up in view and says "creatine, electrolytes, a bit of caffeine." From 0:09 to 0:11 she slows her step and stays completely silent, raises the can to her lips, takes one short sip with a soft swallow, and lowers it to chest height on screen-right. From 0:11 to 0:12 she shrugs both shoulders with a small smirk and says "Just saying," then holds the smirk to the end. Quiet empty-gym ambience with a faint echo and her footsteps on the maple floor, no music, no captions, no on-screen text.</pre><button class="copy" type="button">Copy prompt</button></div></details>
+        <div class="note">
+          <b class="t">Want the exact original motion?</b>
+          <p>I made the original with a motion reference video. Paste the prompt above into any LLM (ChatGPT, Claude…) with this instruction, then download my motion clip from my Instagram and upload it as @video1:</p>
+          <blockquote>Rewrite this Seedance 2.5 prompt so the walking direction and camera movement come from a motion reference video tagged @video1 instead of being described in text. Keep everything else exactly the same.</blockquote>
+        </div>
+        <div class="note">
+          <b class="t">Want my exact voice?</b>
+          <p>I used an audio reference made on ElevenLabs instead of Seedance's own voice. Step 07 shows how to make it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 VOICE -->
+    <section class="step" aria-labelledby="s7">
+      <div class="num" aria-hidden="true">07</div>
+      <div class="step-body">
+        <div class="step-head"><h2 id="s7">The voice <span class="opt">OPTIONAL</span></h2><p class="sub">This is exactly how I made the voice in ElevenLabs. Change the script however you like, but keep the tags in square brackets, because they control her tone and the pauses.</p></div>
+        <ol class="how">
+          <li><b>Open Text to Speech.</b> Go to elevenlabs.io, log in and click Text to Speech in the left menu.</li>
+          <li><b>Choose the voice.</b> In the Settings panel on the right, select <b>Siren – Natural realistic conversational voice</b>.</li>
+          <li><b>Choose the model:</b> <b>Eleven v4</b>.</li>
+          <li><b>Set the sliders.</b> Stability in the middle, halfway between Creative and Robust. Similarity about three-quarters of the way toward High. Leave Language and Audio effects on their defaults.</li>
+          <li><b>Paste the script</b> below into the text box.</li>
+          <li><b>Generate.</b> Click Generate speech, listen to both versions and download the most natural one. It should be about 10 seconds long.</li>
+          <li><b>Add the sip pause.</b> In CapCut, split the audio just before "Just saying" and add about 1.6 seconds of silence. The final file should be about 11.8 seconds.</li>
+          <li><b>Use it in Seedance.</b> Upload the file as @audio1. Paste the step 06 prompt into any LLM and ask it to take her dialogue and timing from @audio1.</li>
+        </ol>
+        <details class="prompt" open><summary>ElevenLabs script</summary><div class="prompt-body"><pre>[unfazed] Well, that must've hurt. [short pause] But this idiot wouldn't have lost his grip if he'd had what's in this can... creatine, electrolytes, a bit of caffeine. [thoughtful] Just saying.</pre><button class="copy" type="button">Copy script</button></div></details>
+      </div>
+    </section>
+
+    <!-- 08 EDIT -->
+    <section class="step" aria-labelledby="s8">
+      <div class="num" aria-hidden="true">08</div>
+      <div class="step-body">
+        <div class="step-head"><h2 id="s8">The edit</h2><p class="sub">Put scene 1 and scene 2 together in CapCut. My finished ad is about 15 seconds: the fall runs about 4.7 seconds, then her scene about 10.</p></div>
+        <ul class="beats">
+          <li><span>0:00 to 0:03.5</span>The fall, at normal speed, with a very short fade in from black.</li>
+          <li><span>0:03.5 to 0:04.7</span>She leans in and stares at the lens. No words.</li>
+          <li><span>0:04.7</span>The cut to scene 2, still on her stare.</li>
+          <li><span>0:05 to 0:12</span>"Well, that must've hurt", then the can comes up at about 0:09.</li>
+          <li><span>0:12 to 0:13.5</span>The sip. No words and no captions.</li>
+          <li><span>0:14 to 0:15</span>"Just saying." End on her smile.</li>
+        </ul>
+        <ol class="how">
+          <li><b>Lay out the scenes.</b> Put scene 1 (the fall) first and scene 2 right behind it. Scene 2 starts on the last frame of scene 1, so a plain cut looks like one continuous shot. Don't add a transition.</li>
+          <li><b>Speed up scene 2 only.</b> Set it to 1.2x, so the 12 seconds become about 10. Keep the whole clip, with no cuts inside it, and turn on the option that keeps her voice at its normal pitch. Leave the fall at 1x.</li>
+          <li><b>Check the join.</b> Play it a few times. If she seems to freeze for a moment, trim a few frames from the start of scene 2.</li>
+          <li><b>Balance the sound.</b> Keep the sound of both clips. The fall should be clearly the loudest moment, about 10 dB above her scene. Let it fade out as she stares, leave about a third of a second of near silence, then her first word.</li>
+          <li><b>Add the room sound.</b> Put a quiet indoor-gym ambience under both scenes at about −25 to −30 dB, so it reads as the room and doesn't compete with her voice. A free option you can use commercially is <a href="https://freesound.org/people/kyles/sounds/450724/" target="_blank" rel="noopener">Basketball High School Gym 1 on Freesound</a> (CC0).</li>
+          <li><b>No music.</b> The joke works because it feels like a real phone video.</li>
+          <li><b>Caption only her lines.</b> One word at a time, small thin white capitals, no outline and no box, centred just below her neck. Each word fades in quickly. The fall has no captions.</li>
+          <li><b>Export:</b> 9:16, 1080p.</li>
+        </ol>
+        <div class="note">
+          <b class="t">Why your can looks different from mine</b>
+          <p>In my video the can carries my own label. The prompts in this guide make a plain red can, so you can put your own product there.</p>
+        </div>
+        <details class="prompt"><summary>Build the whole reel · 72 s</summary><div class="prompt-body">
+          <p class="inputs">If you want the full "Can AI recreate this? (Part 2)" video and not only the ad, this is how mine is built.</p>
+          <ul class="beats">
+            <li><span>0:00 to 0:05</span>Hook. You on screen, reacting. The original clip plays in the lower left with "Can AI recreate this? (Part 2)". No talking, only the clip's sound.</li>
+            <li><span>0:05 to 0:11</span>Part 1 blurred in the background, voiceover starts. Two tilted cards marked 1 and 2, then part 1 playing in a card with "Part one" in yellow.</li>
+            <li><span>0:11 to 0:13</span>"2 simple steps" on a dark background.</li>
+            <li><span>0:13 to 0:17</span>Step 1. Screen recording: the screenshot of the last frame of part 1.</li>
+            <li><span>0:17 to 0:23</span>The product shots on black.</li>
+            <li><span>0:23 to 0:57</span>Step 2. Screen recording of Higgsfield, zoomed in, with an orange arrow on every button.</li>
+            <li><span>0:46 to 0:49</span>"Comment CAN for prompts and workflow" over the blurred recording, with CAN large and purple.</li>
+            <li><span>0:57 to 1:12</span>The finished ad, full screen, with its own sound.</li>
+          </ul>
+          <ol class="how">
+            <li><b>Captions for the voiceover:</b> one word at a time, white, wide heavy capitals, in the upper third. The ad itself uses the small thin ones from the steps above.</li>
+            <li><b>Sound:</b> only the voiceover, no music under it.</li>
+          </ol>
+        </div></details>
+        <details class="prompt"><summary>Voiceover script</summary><div class="prompt-body"><pre>This is a two-part video, so watch part one in my previous video first, as you will need it to stitch both parts together. Now let's add my twist to it. Two simple steps.
+
+Step one. Screenshot the last frame of your part one video. Then create the product shots for your final scene. Don't worry, you'll get the full workflow and prompts on how to do these at the end.
+
+Step two. Now let's put it all together in Higgsfield. So open Higgsfield, click here, select Create, select Auto and choose Seedance 2.5 as the model. Add your references: your screenshot, use the same location as in part one, your product shots. You can also add an audio reference, but that one is optional.
+
+Copy, then paste the prompt I will send you. For the full workflow and prompts, comment "CAN" and I'll send it right away. Set it to 12 seconds, 9:16 ratio, 720p, or 1080p if you prefer. Then hit Generate. Et voilà.</pre><button class="copy" type="button">Copy script</button></div></details>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="brand">CONQ <span>AiGENCY</span></div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = btn.parentElement.querySelector('pre');
+      var text = pre.textContent, label = btn.textContent;
+      function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 1600); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        done(ok ? 'Copied' : 'Selected, now copy it');
+      }
+      try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback); } catch (e) { fallback(); }
+    });
+  });
+})();
+/* long prompts start folded on phones (see .cut and .more in the styles) */
+document.querySelectorAll('pre').forEach(function (pre) {
+  if (pre.textContent.length < 420) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'more'; b.textContent = 'Show full text'; b.setAttribute('aria-expanded', 'false');
+  pre.classList.add('cut'); pre.after(b);
+  b.addEventListener('click', function () {
+    var open = pre.classList.toggle('open');
+    b.textContent = open ? 'Show less' : 'Show full text'; b.setAttribute('aria-expanded', open);
+    if (!open) pre.scrollIntoView({ block: 'nearest' });
+  });
+});
+</script>
+
+</body></html>
